@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applications</title>
+</head>
+<body>
+    <h2>Application Management</h2>
+    <a href="{% url 'application_add' %}">+ Add New Application</a>
+    <br><br>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>App Name</th>
+            <th>Database Type</th>
+            <th>Server</th>
+            <th>Database Name</th>
+            <th>Environment</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for app in apps %}
+        <tr>
+            <td>{{ app.app_name }}</td>
+            <td>{{ app.get_database_type_display }}</td>
+            <td>{{ app.server_name }}</td>
+            <td>{{ app.database_name }}</td>
+            <td>{{ app.get_environment_display }}</td>
+            <td>
+                {% if app.is_active %}
+                    Active
+                {% else %}
+                    Disabled
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'application_edit' app.pk %}">Edit</a> |
+                <a href="{% url 'application_toggle_status' app.pk %}">
+                    {% if app.is_active %}Disable{% else %}Enable{% endif %}
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

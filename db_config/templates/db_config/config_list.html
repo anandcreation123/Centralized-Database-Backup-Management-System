@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Database Configurations</title>
+</head>
+
+<body>
+
+<h2>Database Configurations</h2>
+
+<a href="{% url 'config_add' %}">
+Add Configuration
+</a>
+
+<br><br>
+
+<table border="1">
+
+<tr>
+    <th>Application</th>
+    <th>Host</th>
+    <th>Port</th>
+    <th>User</th>
+    <th>Backup</th>
+</tr>
+
+{% for config in configs %}
+
+<tr>
+
+<td>{{ config.application }}</td>
+
+<td>{{ config.hostname }}</td>
+
+<td>{{ config.port }}</td>
+
+<td>{{ config.db_username }}</td>
+
+<td>{{ config.backup_method }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

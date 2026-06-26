@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Add Configuration</title>
+
+</head>
+
+<body>
+
+<h2>Add Database Configuration</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit">
+
+Save
+
+</button>
+
+</form>
+
+</body>
+
+</html>
