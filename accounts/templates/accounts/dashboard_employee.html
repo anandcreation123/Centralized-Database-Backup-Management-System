@@ -1,3 +1,200 @@
-<h1>Welcome Employee: {{ request.user.username }}</h1>
-<p>You can request and view your backups.</p>
-<a href="{% url 'logout' %}">Logout</a>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Employee Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    min-height:100vh;
+}
+
+.header{
+    background:#ffffff;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+.header h2{
+    color:#1e3a8a;
+}
+
+.logout-btn{
+    text-decoration:none;
+    background:#ef4444;
+    color:white;
+    padding:10px 22px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+.welcome-card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+    margin-bottom:35px;
+}
+
+.welcome-card h1{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.welcome-card p{
+    color:#64748b;
+    font-size:17px;
+    line-height:1.6;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.icon{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+.card a{
+    display:inline-block;
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 22px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.card a:hover{
+    background:#1d4ed8;
+}
+
+.footer{
+    text-align:center;
+    color:white;
+    margin-top:50px;
+    padding-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>CDBMS Employee Portal</h2>
+
+<a href="{% url 'logout' %}" class="logout-btn">
+Logout
+</a>
+
+</div>
+
+<div class="container">
+
+<div class="welcome-card">
+
+<h1>Welcome, {{ request.user.username }} 👋</h1>
+
+<p>
+You are logged in as an <strong>Employee</strong>. You can request database backups, view your backup history, monitor request status, and download completed backup files assigned to you.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">💾</div>
+<h3>Request Backup</h3>
+<p>Create a new database backup request.</p>
+<a href="#">Open</a>
+</div>
+
+<div class="card">
+<div class="icon">📋</div>
+<h3>My Backup Requests</h3>
+<p>View all your submitted backup requests.</p>
+<a href="#">Open</a>
+</div>
+
+<div class="card">
+<div class="icon">📂</div>
+<h3>Download Backups</h3>
+<p>Download completed backup files.</p>
+<a href="#">Open</a>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Backup Status</h3>
+<p>Track the status of your backup requests.</p>
+<a href="#">Open</a>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Centralized Database Backup Management System (CDBMS)
+</div>
+
+</div>
+
+</body>
+
+</html>

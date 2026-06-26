@@ -1,3 +1,243 @@
-<h1>Welcome Admin: {{ request.user.username }}</h1>
-<p>You manage applications and backups.</p>
-<a href="{% url 'logout' %}">Logout</a>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    min-height:100vh;
+}
+
+/* Header */
+
+.header{
+    background:#ffffff;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+.header h2{
+    color:#1e3a8a;
+    font-size:28px;
+}
+
+.logout-btn{
+    text-decoration:none;
+    background:#ef4444;
+    color:white;
+    padding:10px 22px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+/* Container */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+/* Welcome Card */
+
+.welcome-card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+    margin-bottom:35px;
+}
+
+.welcome-card h1{
+    color:#1e3a8a;
+    margin-bottom:12px;
+}
+
+.welcome-card p{
+    color:#64748b;
+    font-size:17px;
+    line-height:1.7;
+}
+
+/* Dashboard Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+.card a{
+    text-decoration:none;
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    padding:10px 22px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.card a:hover{
+    background:#1d4ed8;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    color:white;
+    margin-top:50px;
+    padding-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+
+<div class="header">
+
+<h2>CDBMS Admin Portal</h2>
+
+<a href="{% url 'logout' %}" class="logout-btn">
+Logout
+</a>
+
+</div>
+
+<div class="container">
+
+<!-- Welcome -->
+
+<div class="welcome-card">
+
+<h1>Welcome, {{ request.user.username }} 👋</h1>
+
+<p>
+You are logged in as an <strong>Administrator</strong>. You can manage applications, configure database connections, monitor backup jobs, and oversee backup operations within the Centralized Database Backup Management System.
+</p>
+
+</div>
+
+<!-- Dashboard -->
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📦</div>
+<h3>Applications</h3>
+<p>Manage registered applications and their details.</p>
+<a href="{% url 'application_list' %}">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">🗄️</div>
+<h3>Database Configurations</h3>
+<p>Configure database connections and backup settings.</p>
+<a href="{% url 'config_list' %}">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">💾</div>
+<h3>Backup Jobs</h3>
+<p>Create, monitor, and manage backup jobs.</p>
+<a href="#">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">📋</div>
+<h3>Backup History</h3>
+<p>View completed backups and activity logs.</p>
+<a href="#">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">📅</div>
+<h3>Scheduler</h3>
+<p>Schedule automatic database backups.</p>
+<a href="#">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Reports</h3>
+<p>Generate backup reports and system summaries.</p>
+<a href="#">
+Open
+</a>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Centralized Database Backup Management System (CDBMS)
+</div>
+
+</div>
+
+</body>
+
+</html>

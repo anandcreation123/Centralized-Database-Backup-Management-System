@@ -1,3 +1,228 @@
-<h1>Welcome Super Admin: {{ request.user.username }}</h1>
-<p>You have full system access.</p>
-<a href="{% url 'logout' %}">Logout</a>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Super Admin Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    min-height:100vh;
+}
+
+.header{
+    background:#ffffff;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.15);
+}
+
+.header h2{
+    color:#1e3a8a;
+}
+
+.logout-btn{
+    text-decoration:none;
+    background:#ef4444;
+    color:white;
+    padding:10px 20px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.welcome-card{
+    background:white;
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+    margin-bottom:35px;
+}
+
+.welcome-card h1{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.welcome-card p{
+    color:#64748b;
+    font-size:17px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+.card a{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 20px;
+    border-radius:8px;
+    display:inline-block;
+    transition:.3s;
+}
+
+.card a:hover{
+    background:#1d4ed8;
+}
+
+.footer{
+    text-align:center;
+    color:white;
+    margin-top:40px;
+    padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>CDBMS Admin Portal</h2>
+
+<a href="{% url 'logout' %}" class="logout-btn">
+Logout
+</a>
+
+</div>
+
+<div class="container">
+
+<div class="welcome-card">
+
+<h1>Welcome, {{ request.user.username }} 👋</h1>
+
+<p>
+You are logged in as <strong>Super Administrator</strong>.
+You have full access to manage applications, database configurations,
+backup jobs, schedules, users, audit logs, and system settings.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">📦</div>
+<h3>Applications</h3>
+<p>Manage registered applications.</p>
+<a href="{% url 'application_list' %}">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">🗄️</div>
+<h3>Database Configurations</h3>
+<p>Manage database connection settings.</p>
+<a href="{% url 'config_list' %}">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">💾</div>
+<h3>Backup Jobs</h3>
+<p>Create and monitor backup jobs.</p>
+<a href="#">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">📅</div>
+<h3>Scheduler</h3>
+<p>Configure automatic backups.</p>
+<a href="#">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">👥</div>
+<h3>User Management</h3>
+<p>Manage system users and roles.</p>
+<a href="#">
+Open
+</a>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Reports</h3>
+<p>View backup history and reports.</p>
+<a href="#">
+Open
+</a>
+</div>
+
+</div>
+
+<div class="footer">
+
+© 2026 Centralized Database Backup Management System (CDBMS)
+
+</div>
+
+</div>
+
+</body>
+
+</html>
