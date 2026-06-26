@@ -1,30 +1,187 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Database Configuration</title>
 
-<title>Add Configuration</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            padding:30px;
+        }
+
+        .container{
+            width:100%;
+            max-width:700px;
+        }
+
+        .card{
+            background:#fff;
+            border-radius:18px;
+            padding:40px;
+            box-shadow:0 20px 50px rgba(0,0,0,.25);
+        }
+
+        .logo{
+            width:80px;
+            height:80px;
+            margin:auto;
+            border-radius:50%;
+            background:#2563eb;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:#fff;
+            font-size:35px;
+            margin-bottom:20px;
+        }
+
+        h2{
+            text-align:center;
+            color:#1e3a8a;
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#64748b;
+            margin-bottom:30px;
+        }
+
+        form p{
+            margin-bottom:18px;
+        }
+
+        form label{
+            display:block;
+            margin-bottom:8px;
+            color:#334155;
+            font-weight:600;
+        }
+
+        form input,
+        form select,
+        form textarea{
+            width:100%;
+            padding:13px;
+            border:1px solid #cbd5e1;
+            border-radius:10px;
+            font-size:15px;
+            transition:.3s;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus{
+            outline:none;
+            border-color:#2563eb;
+            box-shadow:0 0 10px rgba(37,99,235,.25);
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:space-between;
+            margin-top:30px;
+        }
+
+        .back-btn{
+            text-decoration:none;
+            background:#64748b;
+            color:white;
+            padding:12px 24px;
+            border-radius:8px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .back-btn:hover{
+            background:#475569;
+        }
+
+        .save-btn{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:12px 28px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .save-btn:hover{
+            background:#1d4ed8;
+            transform:translateY(-2px);
+        }
+
+        .footer{
+            text-align:center;
+            margin-top:25px;
+            color:#94a3b8;
+            font-size:13px;
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-<h2>Add Database Configuration</h2>
+<div class="container">
 
-<form method="POST">
+    <div class="card">
 
-{% csrf_token %}
+        <div class="logo">
+            🗄️
+        </div>
 
-{{ form.as_p }}
+        <h2>Add Database Configuration</h2>
 
-<button type="submit">
+        <p class="subtitle">
+            Configure database connection details for backup management
+        </p>
 
-Save
+        <form method="POST">
 
-</button>
+            {% csrf_token %}
 
-</form>
+            {{ form.as_p }}
+
+            <div class="buttons">
+
+                <a href="javascript:history.back()" class="back-btn">
+                    ← Back
+                </a>
+
+                <button type="submit" class="save-btn">
+                    💾 Save Configuration
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="footer">
+            © 2026 CDBMS | Centralized Database Backup Management System
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 
